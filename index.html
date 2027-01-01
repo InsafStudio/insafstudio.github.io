@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инсаф Студио — v1.7.0</title>
+    <title>Инсаф Студио — v1.7.1</title>
     <link rel="icon" type="image/png" href="https://i.ibb.co/BKTj140N/image.png">
     <link rel="apple-touch-icon" href="https://i.ibb.co/BKTj140N/image.png">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -563,13 +563,13 @@
     <header>
         <div class="header-left">
             <a href="#" class="logo" onclick="window.selectNav('all', this)">
-                <img src="https://i.ibb.co/BKTj140N/image.png" alt="Инсаф Студио">
-                <span>v1.7.0</span>
+                <img src="image.png" alt="Инсаф Студио">
+                <span>v1.7.1</span>
             </a>
             <nav class="main-nav">
                 <button class="nav-link active" onclick="window.selectNav('all', this)">Главная</button>
                 <button class="nav-link" onclick="window.selectNav('cinema', this)">Сериалы и Фильмы</button>
-                <a href="games.html" class="nav-link">Игры</a>
+                <a href="games" class="nav-link">Игры</a>
             </nav>
         </div>
         <div class="nav-right">
@@ -623,7 +623,7 @@
             
             <div class="settings-item-row">
                 <span class="settings-label">Версия проекта:</span>
-                <span class="version-tag-style">v1.7.0 🚀</span>
+                <span class="version-tag-style">v1.7.1 🚀</span>
             </div>
 
             <button class="changelog-btn" onclick="openChangelogModal()">📜 История обновлений (Changelog)</button>
@@ -664,7 +664,7 @@
             </div>
 
             <div class="settings-item-row" style="border-top: 1px solid var(--card-border); padding-top: 15px; background: transparent; border: none;">
-                <a href="admin.html" class="admin-nav-link-btn">Управление сайтом (Админка) 🛠️</a>
+                <a href="admin" class="admin-nav-link-btn">Управление сайтом (Админка) 🛠️</a>
             </div>
 
             <div style="margin-top: 10px;">
@@ -690,7 +690,7 @@
                 
                 <div id="author-status-container" class="author-status-box">
                     <span class="status-icon">📢</span> 
-                    <span id="author-status-text">Статус: Сайт обновлён до v1.7.0! 🚀</span>
+                    <span id="author-status-text">Статус: Берем небольшой перерыв. С новым годом!</span>
                 </div>
 
                 <div class="video-meta">
@@ -780,7 +780,7 @@
                 </div>
             </div>
         </div>
-        <div class="footer-copyright">&copy; 2026 Инсаф Студио. Все права защищены.</div>
+        <div class="footer-copyright">&copy; 2027 Инсаф Студио. Все права защищены.</div>
     </footer>
 
     <!-- СКРИПТЫ -->
@@ -1054,7 +1054,7 @@
         updateOnlineStatus();
 
         onSnapshot(doc(db, "settings", "maintenance"), (docSnap) => {
-            if (docSnap.exists() && docSnap.data().active === true) window.location.href = "maintenance.html";
+            if (docSnap.exists() && docSnap.data().active === true) window.location.href = "maintenance";
         });
 
         let reminderUnsubscribe = null;
@@ -1570,7 +1570,7 @@
         };
 
         window.addComment = function() {
-            if (!window.currentUser) { alert("Войдите в аккаунт!"); window.location.href = 'login.html'; return; }
+            if (!window.currentUser) { alert("Войдите в аккаунт!"); window.location.href = 'login'; return; }
             const input = document.getElementById('comment-text');
             if (!input.value.trim() || !window.currentVideoId) return;
 
@@ -1601,7 +1601,7 @@
         window.togglePinComment = async function(id, state) { await updateDoc(doc(db, 'stats', window.currentVideoId, 'comments', id), { isPinned: !state }); };
 
         window.toggleLike = function() {
-            if (!window.currentUser) { alert("Войдите в аккаунт!"); window.location.href = 'login.html'; return; }
+            if (!window.currentUser) { alert("Войдите в аккаунт!"); window.location.href = 'login'; return; }
             if (!window.currentVideoId) return;
             let ref = doc(db, 'stats', window.currentVideoId);
             runTransaction(db, async (t) => {
@@ -1614,7 +1614,7 @@
 
         window.toggleProfileModal = (show) => { document.getElementById('profile-overlay').classList[show ? 'add' : 'remove']('active'); };
         window.toggleSettingsModal = (show) => { document.getElementById('settings-overlay').classList[show ? 'add' : 'remove']('active'); };
-        window.handleAvatarClick = () => { if (window.currentUser) window.toggleProfileModal(true); else window.location.href = 'login.html'; };
+        window.handleAvatarClick = () => { if (window.currentUser) window.toggleProfileModal(true); else window.location.href = 'login'; };
         window.handleLogout = async () => { if(confirm("Выйти?")) { await signOut(auth); window.toggleProfileModal(false); } };
 
         window.handleUpdateProfile = async () => {
@@ -1651,7 +1651,7 @@
             } else {
                 window.currentUser = null;
                 avatar.src = 'https://via.placeholder.com/40';
-                commUser.innerHTML = `<div style="font-size:13px; color:var(--card-text-muted); padding:4px 0;">💬 <a href="login.html" style="color:var(--accent-color); font-weight:700; text-decoration:none;">Войдите</a>, чтобы комментировать</div>`;
+                commUser.innerHTML = `<div style="font-size:13px; color:var(--card-text-muted); padding:4px 0;">💬 <a href="login" style="color:var(--accent-color); font-weight:700; text-decoration:none;">Войдите</a>, чтобы комментировать</div>`;
             }
             renderAdminVideoTools();
         });

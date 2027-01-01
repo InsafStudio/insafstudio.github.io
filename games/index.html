@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Игры — Инсаф Студио (v1.7.0)</title>
+    <title>Игры — Инсаф Студио (v1.7.1)</title>
     <link rel="icon" type="image/png" href="https://i.ibb.co/BKTj140N/image.png">
     <link rel="apple-touch-icon" href="https://i.ibb.co/BKTj140N/image.png">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -371,21 +371,21 @@
 
     <header>
         <div class="header-left">
-            <a href="index.html" class="logo">
-                <img src="https://i.ibb.co/BKTj140N/image.png" alt="Инсаф Студио">
-                <span>v1.7.0</span>
+            <a href="index" class="logo">
+                <img src="image.png" alt="Инсаф Студио">
+                <span>v1.7.1</span>
             </a>
             <nav class="main-nav">
-                <a href="index.html" class="nav-link">Главная</a>
-                <a href="index.html" class="nav-link">Сериалы и Фильмы</a>
-                <a href="games.html" class="nav-link active">Игры</a>
+                <a href="index" class="nav-link">Главная</a>
+                <a href="index" class="nav-link">Сериалы и Фильмы</a>
+                <a href="games" class="nav-link active">Игры</a>
             </nav>
         </div>
         <div class="nav-right">
             <div class="online-counter-badge" title="Зрителей на сайте">
                 <span class="online-dot"></span> <span id="online-users-count">1</span> онлайн
             </div>
-            <img src="https://via.placeholder.com/40" class="header-avatar" id="global-header-avatar" onclick="window.location.href='index.html'" title="Профиль">
+            <img src="https://via.placeholder.com/40" class="header-avatar" id="global-header-avatar" onclick="window.location.href='index'" title="Профиль">
             <button class="settings-toggle" onclick="window.toggleSettingsModal(true)">⚙️</button>
         </div>
     </header>
@@ -399,7 +399,7 @@
             
             <div class="settings-item-row">
                 <span class="settings-label">История обновлений:</span>
-                <span class="version-tag-style">v1.7.0 🚀</span>
+                <span class="version-tag-style">v1.7.1 🚀</span>
             </div>
 
             <div class="settings-item-row">
@@ -440,7 +440,7 @@
         <h2 class="section-title">Игровой зал Инсаф Студио</h2>
         
         <div class="games-grid">
-            <div class="game-card" onclick="window.launchGame('gd.html')">
+            <div class="game-card" onclick="window.launchGame('gd')">
                 <div class="game-thumb-block"></div>
                 <div class="card-info">
                     <div class="card-title">Geometry Dash</div>
@@ -449,7 +449,7 @@
                 </div>
             </div>
 
-            <div class="game-card" onclick="window.launchGame('paperio2.html')">
+            <div class="game-card" onclick="window.launchGame('paperio2')">
                 <div class="game-thumb-block" style="background: linear-gradient(45deg, #3b82f6, #1d4ed8);"></div>
                 <div class="card-info">
                     <div class="card-title">Paper.io 2</div>
@@ -486,8 +486,8 @@
             <div class="footer-nav">
                 <h4>Навигация</h4>
                 <ul class="footer-nav-links">
-                    <li><a href="index.html">Главная</a></li>
-                    <li><a href="index.html">Сериалы и Фильмы</a></li>
+                    <li><a href="index">Главная</a></li>
+                    <li><a href="index">Сериалы и Фильмы</a></li>
                 </ul>
             </div>
             <div class="footer-social">
@@ -499,7 +499,7 @@
                 </div>
             </div>
         </div>
-        <div class="footer-copyright">&copy; 2026 Инсаф Студио. Все права защищены.</div>
+        <div class="footer-copyright">&copy; 2027 Инсаф Студио. Все права защищены.</div>
     </footer>
 
     <script>
@@ -681,8 +681,8 @@
 
         window.launchGame = function(url) {
             const titles = {
-                'gd.html': 'Geometry Dash — Insaf Studio',
-                'paperio2.html': 'Paper.io 2 — Insaf Studio'
+                'gd': 'Geometry Dash — Insaf Studio',
+                'paperio2': 'Paper.io 2 — Insaf Studio'
             };
             const titleText = titles[url] || 'Игра — Insaf Studio';
             document.getElementById('game-title-text').innerText = titleText;
@@ -726,7 +726,7 @@
         onSnapshot(doc(db, "settings", "maintenance"), (docSnap) => {
             const isMaintenance = docSnap.exists() ? docSnap.data().active : false;
             if (isMaintenance) {
-                window.location.href = "maintenance.html";
+                window.location.href = "maintenance";
             }
         });
 

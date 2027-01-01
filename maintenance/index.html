@@ -229,7 +229,7 @@
     </div>
 
     <footer>
-        &copy; 2026 Инсаф Студио. Все права защищены.
+        &copy; 2027 Инсаф Студио. Все права защищены.
     </footer>
 
     <script>
@@ -263,7 +263,7 @@
         onSnapshot(doc(db, "settings", "maintenance"), (docSnap) => {
             const isMaintenance = docSnap.exists() ? docSnap.data().active : false;
             if (!isMaintenance) {
-                window.location.href = "index.html";
+                window.location.href = "index";
             }
         });
     </script>
